@@ -3,7 +3,36 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-class PemrosesanData
+internal class Program
+{
+    public 
+        class SimpleDataBase<T>
+    {
+        List<T> storedData;
+        List<DateTime> inputDates;
+
+        public SimpleDataBase()
+        {
+            storedData = new List<T>();
+            inputDates = new List<DateTime>();
+        }
+       public void addNewData(T data)
+        {
+            storedData.Add(data);
+            DateTime now = DateTime.Now;
+            inputDates.Add(now);
+        }
+        
+       public void printAllData()
+        {
+            for (int i = 0; i < storedData.Count; i++)
+            {
+                Console.WriteLine("Data " + (i + 1) + " berisi " + storedData[i] + ", yang di simpan pada waktu UTC : " + inputDates[i]);
+            }
+        }
+    }
+
+    class PemrosesanData
 {
    public T DapatkanNilaiTerbesar<T>(T one, T two, T three)
     {
@@ -22,11 +51,19 @@ class PemrosesanData
 
         return temp;
     }
+}
 
-    public static void Main(String[] args)
+    public static void Main(string[] args)
     {
-        PemrosesanData data = new PemrosesanData();
-        Console.WriteLine(data.DapatkanNilaiTerbesar<int>(40, 00, 58));
+        PemrosesanData pd = new PemrosesanData();
+        Console.WriteLine(pd.DapatkanNilaiTerbesar<int>(40, 00, 58));
 
+        SimpleDataBase<int> data = new SimpleDataBase<int>();
+
+        data.addNewData(40);
+        data.addNewData(00);
+        data.addNewData(58);
+
+        data.printAllData();
     }
 }
